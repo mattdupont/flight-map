@@ -715,6 +715,9 @@ aside #prof{border:0;padding:8px 0 0}button,#pts button{min-height:32px;font-siz
 .leaflet-top{top:env(safe-area-inset-top)}.leaflet-control-attribution{font-size:9px}
 #off,#hint{top:calc(12px + env(safe-area-inset-top))}}
 @media(max-height:500px) and (pointer:coarse){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 300px}body.grown{grid-template:minmax(0,1fr)/minmax(0,1fr) 300px}aside{grid-area:1/2}#grow{display:none}}
+/* each section's text matches its colour on the map */
+:root{--tpin:light-dark(#c40053,#ff86b0);--taim:light-dark(#1459bd,#82b6ff);--tsave:light-dark(#6a25bd,#c6a4ff);--tfly:light-dark(#875c00,#ffd21f);--tmap:light-dark(#006b62,#62d2c6)}
+.c-pin,#dec{color:var(--tpin)}#aim summary,#aim label,#aim legend,#adec,#aimout b{color:var(--taim)}.c-save,#pts input:first-child,#pts .c{color:var(--tsave)}.c-fly,#name,#hname,#sug button>span:last-child{color:var(--tfly)}.c-map{color:var(--tmap)}
 .leaflet-container{font-size:12px;font-family:var(--f)}.leaflet-control-attribution{font-size:10px}.leaflet-control-scale-line{font-size:11px}
 </style></head><body>
 <div id="map" aria-label="Map of the flight"><div id="off" hidden>The map background did not load. Coordinates still work.</div><div id="hint" hidden>Click where you are standing</div><button id="grow" aria-pressed="false">Bigger map</button></div>
@@ -726,10 +729,10 @@ aside #prof{border:0;padding:8px 0 0}button,#pts button{min-height:32px;font-siz
 <p>GPX, KML, CSV or GeoJSON. DJI .txt records open only in the computer app.</p><p id="msg" role="alert"></p><p id="busy" role="status"></p>
 <form id="keyform" hidden><input id="key" type="password" aria-label="DJI SDK key" placeholder="DJI SDK key" autocomplete="off" spellcheck="false"><button>Save key</button></form>
 <p id="keynote" hidden></p>
-<div id="saveas" hidden><h2>Save this flight as</h2><div class="row"><button data-f="kml">KML</button><button data-f="gpx">GPX</button><button data-f="geojson">GeoJSON</button><button data-f="csv">CSV</button></div>
+<div id="saveas" hidden><h2 class="c-fly">Save this flight as</h2><div class="row"><button data-f="kml">KML</button><button data-f="gpx">GPX</button><button data-f="geojson">GeoJSON</button><button data-f="csv">CSV</button></div>
 <p>KML and GeoJSON use height above takeoff, GPX uses sea level, CSV has both. These files show where you flew.</p></div>
 
-<h2>Your point</h2>
+<h2 class="c-pin">Your point</h2>
 <div id="none"><p>Click the map, or pick a suggestion below.</p></div>
 <div id="has" hidden>
 <div id="dec" aria-live="polite"></div><p id="dms"></p><p id="near"></p>
@@ -755,13 +758,13 @@ aside #prof{border:0;padding:8px 0 0}button,#pts button{min-height:32px;font-siz
 <div class="row"><button class="main" id="ac">Copy lat, lon</button><button id="akeep">Save this point</button><button id="apin">Put the pink pin here</button><a id="agm" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div>
 <div class="row"><button id="aclear">Clear</button></div></details>
 
-<h2>Saved points</h2><p id="nopts">No points saved yet. Place the pink pin, then click Save this point.</p><ul id="pts"></ul>
+<h2 class="c-save">Saved points</h2><p id="nopts">No points saved yet. Place the pink pin, then click Save this point.</p><ul id="pts"></ul>
 <p id="ptmsg" role="status"></p><button id="ptundo" hidden>Undo remove</button>
 <div class="row"><button id="ptload">Load list</button><input type="file" id="ptfile" accept=".kml,.gpx,.csv" hidden><span id="ptsave" class="row" style="margin:0" hidden><button data-f="kml">Save list as KML</button><button data-f="gpx">GPX</button><button data-f="csv">CSV</button></span></div>
 <p>Any of these files can be loaded back here. The list is also remembered in this browser, but iPhones can clear it after a week without a visit, so save a file to be sure of keeping it.</p>
 
-<h2>Suggested from the flight</h2><ol id="sug"></ol><p id="sugnote">Open a flight to see suggestions.</p>
-<h2>Background</h2><select id="base" aria-label="Map background"><option value="sat">Satellite</option><option value="str">Streets</option><option value="none">None (nothing sent online)</option></select>
+<h2 class="c-fly">Suggested from the flight</h2><ol id="sug"></ol><p id="sugnote">Open a flight to see suggestions.</p>
+<h2 class="c-map">Background</h2><select id="base" aria-label="Map background"><option value="sat">Satellite</option><option value="str">Streets</option><option value="none">None (nothing sent online)</option></select>
 <p>Your flight file stays on this computer. Satellite and street backgrounds are downloaded from Esri, which can see roughly which area you view.</p>
 </aside>
 <script>/* @preserve
